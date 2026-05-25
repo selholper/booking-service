@@ -1,0 +1,26 @@
+### ping localhost
+GET localhost:8080/ping
+
+### create book user_id = 1, post_id = 1
+POST localhost:8080/book?place_id=1&user_id=1&from=2024-01-01T10:00:00Z&to=2024-01-01T12:00:00Z
+
+### create book user_id = 1, post_id = 2
+POST localhost:8080/book?place_id=2&user_id=1&from=2024-01-01T10:00:00Z&to=2024-01-01T12:00:00Z
+
+### conflict
+POST localhost:8080/book?place_id=1&user_id=2&from=2024-01-01T9:00:00Z&to=2024-01-01T13:00:00Z
+
+### conflict
+POST localhost:8080/book?place_id=1&user_id=2&from=2024-01-01T11:00:00Z&to=2024-01-01T13:00:00Z
+
+### conflict
+POST localhost:8080/book?place_id=1&user_id=2&from=2024-01-01T9:00:00Z&to=2024-01-01T11:00:00Z
+
+### success
+POST localhost:8080/book?place_id=3&user_id=2&from=2024-01-01T9:00:00Z&to=2024-01-01T10:00:00Z
+
+### get books by user_id
+GET localhost:8080/booklist?user_id=1230
+
+### get books by place_id
+GET localhost:8080/booklist?place_id=1
